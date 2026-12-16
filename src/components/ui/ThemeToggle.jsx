@@ -36,11 +36,11 @@ const ThemeToggle = () => {
         <button
             type="button"
             onClick={toggleTheme}
-            className="rounded-full font-mono text-xs px-3.5 py-1.5 bg-surface-elevated hover:bg-surface-hover border border-line hover:border-[var(--border-highlight)] text-ink-primary shadow-[var(--shadow-card)] flex items-center gap-1.5 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
+            className="rounded-full font-mono text-xs p-2 md:px-3.5 md:py-1.5 bg-surface-elevated hover:bg-surface-hover border border-line hover:border-[var(--border-highlight)] text-ink-primary shadow-[var(--shadow-card)] flex items-center justify-center gap-1.5 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
             aria-label="Ganti Tema Terang/Gelap"
         >
             <span aria-hidden="true">{isLight ? '🌙' : '☀️'}</span>
-            <span>{isLight ? 'Dark' : 'Light'}</span>
+            <span className="hidden md:inline">{isLight ? 'Dark' : 'Light'}</span>
         </button>
     );
 };

@@ -38,14 +38,15 @@ const Navbar = () => {
             )}
         >
             <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
-                <a href="#" className="flex items-center gap-2.5 font-bold text-lg md:text-2xl tracking-tight text-ubuntu-orange">
+                <a href="#" className="flex items-center gap-2.5 font-bold text-sm sm:text-base md:text-2xl tracking-tight text-ubuntu-orange">
                     <img
                         src="/favicon.png"
                         alt="Logo PT Digital Pustaka Karya Indonesia"
-                        className="w-8 h-8 md:w-9 md:h-9 rounded-full object-contain"
+                        className="w-8 h-8 md:w-9 md:h-9 rounded-full object-contain flex-shrink-0"
                     />
-                    <span>
-                        DIGITAL <span className="text-ink-primary">PUSTAKA KARYA</span>
+                    <span className="flex flex-col leading-tight md:inline">
+                        <span>DIGITAL</span>{' '}
+                        <span className="text-ink-primary">PUSTAKA KARYA</span>
                     </span>
                 </a>
 

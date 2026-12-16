@@ -64,7 +64,7 @@ const Founder = () => {
                                 className="btn-primary inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium"
                             >
                                 <Globe size={16} />
-                                <span>Website & CV (adi-muhamad.my.id)</span>
+                                <span>Website & CV</span>
                                 <ExternalLink size={14} />
                             </a>
                             <a
