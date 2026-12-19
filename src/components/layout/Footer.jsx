@@ -1,8 +1,13 @@
 import React from 'react';
-import { COMPANY_INFO, FOOTER_CONTENT } from '../../constants';
+import { COMPANY_INFO, LOCALIZED_CONTENT } from '../../constants';
+import { useLanguage } from '../../context/LanguageContext';
 import { Instagram, Facebook, Twitter } from 'lucide-react';
 
 const Footer = () => {
+    const { language } = useLanguage();
+    const content = LOCALIZED_CONTENT[language].footer;
+    const whatsappUrl = COMPANY_INFO.whatsappUrls[language];
+
     return (
         <footer id="contact" className="bg-surface-elevated text-ink-muted border-t border-line py-7">
             <div className="max-w-7xl mx-auto px-6 text-center">
@@ -43,7 +48,7 @@ const Footer = () => {
                         <Twitter size={18} />
                     </a>
                     <a
-                        href={COMPANY_INFO.whatsappUrl}
+                        href={whatsappUrl}
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label="WhatsApp"
@@ -56,7 +61,7 @@ const Footer = () => {
                 </div>
 
                 <div className="font-mono text-xs text-ink-muted border-t border-line pt-4">
-                    {FOOTER_CONTENT.copyright}
+                    {content.copyright}
                 </div>
             </div>
         </footer>

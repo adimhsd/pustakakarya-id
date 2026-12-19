@@ -1,5 +1,6 @@
 import React from 'react';
-import { ECOSYSTEM_SERVICES } from '../../constants';
+import { LOCALIZED_CONTENT } from '../../constants';
+import { useLanguage } from '../../context/LanguageContext';
 import clsx from 'clsx';
 import { ArrowRight } from 'lucide-react';
 
@@ -27,23 +28,26 @@ const PALETTE_MAP = {
 };
 
 const Ecosystem = () => {
+    const { language } = useLanguage();
+    const content = LOCALIZED_CONTENT[language].ecosystem;
+
     return (
         <section id="ecosystem" className="py-[var(--section-pad)] bg-transparent">
             <div className="max-w-7xl mx-auto px-6">
                 <div className="text-center mb-7 md:mb-8">
                     <div className="font-mono text-xs uppercase tracking-wider text-ubuntu-orange mb-1.5">
-                        // Layanan & Ekosistem Bisnis
+                        {content.kicker}
                     </div>
                     <h2 className="text-2xl md:text-3xl font-bold text-ink-primary mb-2 text-balance">
-                        System Builder & Automation sebagai Inti Ekosistem Digital
+                        {content.title}
                     </h2>
                     <p className="text-sm md:text-base text-ink-muted max-w-2xl mx-auto">
-                        Kami memprioritaskan pembangunan sistem cerdas dan otomatisasi proses kerja, ditunjang layanan penerbitan buku ber-ISBN, manajemen jurnal OJS, dan pelatihan teknologi.
+                        {content.subtitle}
                     </p>
                 </div>
 
                 <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
-                    {ECOSYSTEM_SERVICES.map((service) => {
+                    {content.services.map((service) => {
                         const palette = PALETTE_MAP[service.color] || PALETTE_MAP.blue;
                         const Icon = service.icon;
                         const isPrimary = service.id === 'dev';

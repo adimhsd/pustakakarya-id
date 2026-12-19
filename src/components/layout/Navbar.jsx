@@ -1,7 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
-import { NAVIGATION, COMPANY_INFO } from '../../constants';
+import { LOCALIZED_CONTENT, COMPANY_INFO } from '../../constants';
+import { useLanguage } from '../../context/LanguageContext';
 import ThemeToggle from '../ui/ThemeToggle';
+import LanguageToggle from '../ui/LanguageToggle';
 import clsx from 'clsx';
 
 const WhatsAppIcon = ({ size = 16 }) => (
@@ -19,6 +21,9 @@ const WhatsAppIcon = ({ size = 16 }) => (
 const Navbar = () => {
     const [isScrolled, setIsScrolled] = useState(false);
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+    const { language } = useLanguage();
+    const content = LOCALIZED_CONTENT[language].navbar;
+    const whatsappUrl = COMPANY_INFO.whatsappUrls[language];
 
     useEffect(() => {
         const handleScroll = () => {
@@ -41,7 +46,7 @@ const Navbar = () => {
                 <a href="#" className="flex items-center gap-2.5 font-bold text-sm sm:text-base md:text-2xl tracking-tight text-ubuntu-orange">
                     <img
                         src="/favicon.png"
-                        alt="Logo PT Digital Pustaka Karya Indonesia"
+                        alt={content.logoAlt}
                         className="w-8 h-8 md:w-9 md:h-9 rounded-full object-contain flex-shrink-0"
                     />
                     <span className="flex flex-col leading-tight md:inline">
@@ -52,9 +57,9 @@ const Navbar = () => {
 
                 {/* Desktop Menu */}
                 <div className="hidden md:flex space-x-8 font-medium text-sm text-ink-secondary">
-                    {NAVIGATION.map((item) => (
+                    {content.navigation.map((item) => (
                         <a
-                            key={item.label}
+                            key={item.href}
                             href={item.href}
                             className="hover:text-ubuntu-orange transition"
                         >
@@ -63,27 +68,29 @@ const Navbar = () => {
                     ))}
                 </div>
 
-                <div className="hidden md:flex items-center gap-3">
+                <div className="hidden md:flex items-center gap-2.5">
+                    <LanguageToggle />
                     <ThemeToggle />
                     <a
-                        href={COMPANY_INFO.whatsappUrl}
+                        href={whatsappUrl}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="btn-primary inline-flex items-center justify-center gap-2 bg-ubuntu-orange hover:bg-ubuntu-orangeHover active:bg-ubuntu-orangeActive text-white px-5 py-2.5 rounded-[8px] text-sm font-medium transition shadow-[0_6px_16px_-4px_rgba(233,84,32,0.45)]"
                     >
                         <WhatsAppIcon size={16} />
-                        <span>Konsultasi</span>
+                        <span>{content.consultCta}</span>
                     </a>
                 </div>
 
                 {/* Mobile Actions */}
                 <div className="flex md:hidden items-center gap-2">
+                    <LanguageToggle />
                     <ThemeToggle />
                     <button
                         type="button"
                         className="p-1.5 rounded-[8px] text-ink-primary hover:bg-surface-hover transition"
                         onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                        aria-label="Toggle navigation menu"
+                        aria-label={content.menuAriaLabel}
                     >
                         {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
                     </button>
@@ -93,9 +100,9 @@ const Navbar = () => {
             {/* Mobile Menu */}
             {isMobileMenuOpen && (
                 <div className="md:hidden absolute top-full left-0 w-full bg-surface-card border-b border-line shadow-[var(--shadow-card)] p-6 flex flex-col space-y-4">
-                    {NAVIGATION.map((item) => (
+                    {content.navigation.map((item) => (
                         <a
-                            key={item.label}
+                            key={item.href}
                             href={item.href}
                             className="text-ink-secondary font-medium hover:text-ubuntu-orange transition"
                             onClick={() => setIsMobileMenuOpen(false)}
@@ -104,14 +111,14 @@ const Navbar = () => {
                         </a>
                     ))}
                     <a
-                        href={COMPANY_INFO.whatsappUrl}
+                        href={whatsappUrl}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="btn-primary inline-flex items-center justify-center gap-2 bg-ubuntu-orange hover:bg-ubuntu-orangeHover active:bg-ubuntu-orangeActive text-white px-5 py-3 rounded-[8px] text-center font-medium transition shadow-[0_6px_16px_-4px_rgba(233,84,32,0.45)]"
                         onClick={() => setIsMobileMenuOpen(false)}
                     >
                         <WhatsAppIcon size={16} />
-                        <span>Konsultasi</span>
+                        <span>{content.consultCta}</span>
                     </a>
                 </div>
             )}
