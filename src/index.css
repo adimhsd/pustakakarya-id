@@ -103,10 +103,6 @@
 }
 
 @layer base {
-  html {
-    scroll-behavior: smooth;
-  }
-
   body {
     font-family: 'Ubuntu', -apple-system, BlinkMacSystemFont, sans-serif;
     background-color: var(--bg-base);

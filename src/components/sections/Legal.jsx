@@ -1,7 +1,11 @@
 import React from 'react';
+import { motion as Motion } from 'framer-motion';
 import { LOCALIZED_CONTENT } from '../../constants';
 import { useLanguage } from '../../context/LanguageContext';
 import { ShieldCheck } from 'lucide-react';
+import SplitHeading from '../ui/SplitHeading';
+
+const EASE_OUT_EXPO = [0.22, 1, 0.36, 1];
 
 const Legal = () => {
     const { language } = useLanguage();
@@ -17,9 +21,12 @@ const Legal = () => {
                     <div className="font-mono text-xs uppercase tracking-wider text-ubuntu-orange mb-1.5">
                         {content.kicker}
                     </div>
-                    <h2 className="text-2xl md:text-3xl font-bold text-ink-primary mb-2">
+                    <SplitHeading
+                        as="h2"
+                        className="text-2xl md:text-3xl font-bold text-ink-primary mb-2"
+                    >
                         {content.title}
-                    </h2>
+                    </SplitHeading>
                     <p className="text-sm md:text-base text-ink-muted max-w-2xl mx-auto leading-relaxed">
                         {content.description}
                     </p>
@@ -27,8 +34,16 @@ const Legal = () => {
 
                 <div className="grid md:grid-cols-2 gap-6 md:gap-8">
                     {content.documents.map((doc, index) => (
-                        <div key={index} className="group relative">
-                            <div className="relative overflow-hidden rounded-[12px] border border-line hover:border-[var(--border-highlight)] bg-surface-card shadow-[var(--shadow-card)] transition duration-300">
+                        <Motion.div
+                            key={index}
+                            initial={{ opacity: 0, y: 28 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true, amount: 0.15 }}
+                            transition={{ duration: 0.5, delay: index * 0.12, ease: EASE_OUT_EXPO }}
+                            whileHover={{ y: -6, scale: 1.01, transition: { duration: 0.2, ease: 'easeOut' } }}
+                            className="group relative"
+                        >
+                            <div className="relative overflow-hidden rounded-[12px] border border-line hover:border-[var(--border-highlight)] bg-surface-card shadow-[var(--shadow-card)] transition-[border-color,box-shadow] duration-300">
                                 <div className="aspect-[3/4] md:aspect-[4/3] w-full overflow-hidden bg-surface-elevated">
                                     <img
                                         src={doc.imageUrl}
@@ -41,7 +56,7 @@ const Legal = () => {
                                     <p className="font-mono text-xs text-[#D4D4D4] mt-1">{doc.subtitle}</p>
                                 </div>
                             </div>
-                        </div>
+                        </Motion.div>
                     ))}
                 </div>
             </div>

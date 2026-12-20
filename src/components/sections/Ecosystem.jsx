@@ -1,8 +1,12 @@
 import React from 'react';
+import { motion as Motion } from 'framer-motion';
 import { LOCALIZED_CONTENT } from '../../constants';
 import { useLanguage } from '../../context/LanguageContext';
 import clsx from 'clsx';
 import { ArrowRight } from 'lucide-react';
+import SplitHeading from '../ui/SplitHeading';
+
+const EASE_OUT_EXPO = [0.22, 1, 0.36, 1];
 
 const PALETTE_MAP = {
     blue: {
@@ -38,25 +42,34 @@ const Ecosystem = () => {
                     <div className="font-mono text-xs uppercase tracking-wider text-ubuntu-orange mb-1.5">
                         {content.kicker}
                     </div>
-                    <h2 className="text-2xl md:text-3xl font-bold text-ink-primary mb-2 text-balance">
+                    <SplitHeading
+                        as="h2"
+                        className="text-2xl md:text-3xl font-bold text-ink-primary mb-2 text-balance"
+                    >
                         {content.title}
-                    </h2>
+                    </SplitHeading>
                     <p className="text-sm md:text-base text-ink-muted max-w-2xl mx-auto">
                         {content.subtitle}
                     </p>
                 </div>
 
                 <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
-                    {content.services.map((service) => {
+                    {content.services.map((service, index) => {
                         const palette = PALETTE_MAP[service.color] || PALETTE_MAP.blue;
                         const Icon = service.icon;
                         const isPrimary = service.id === 'dev';
 
                         return (
-                            <div
+                            <Motion.div
                                 key={service.id}
+                                initial={{ opacity: 0, y: 30 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                viewport={{ once: true, amount: 0.15 }}
+                                transition={{ duration: 0.5, delay: index * 0.09, ease: EASE_OUT_EXPO }}
+                                whileHover={{ y: -6, scale: 1.015, transition: { duration: 0.2, ease: 'easeOut' } }}
+                                whileTap={{ scale: 0.99 }}
                                 className={clsx(
-                                    "rounded-[12px] bg-surface-card hover:bg-surface-hover border shadow-[var(--shadow-card)] p-6 transition group flex flex-col h-full",
+                                    "rounded-[12px] bg-surface-card hover:bg-surface-hover border shadow-[var(--shadow-card)] p-6 transition-[background-color,border-color,box-shadow] duration-200 group flex flex-col h-full",
                                     isPrimary
                                         ? "border-ubuntu-orange/60 ring-1 ring-ubuntu-orange/20 hover:border-ubuntu-orange"
                                         : "border-line hover:border-[var(--border-highlight)]"
@@ -121,7 +134,7 @@ const Ecosystem = () => {
                                     <span>{service.cta}</span>
                                     <ArrowRight size={14} className="group-hover:translate-x-0.5 transition-transform" />
                                 </a>
-                            </div>
+                            </Motion.div>
                         );
                     })}
                 </div>

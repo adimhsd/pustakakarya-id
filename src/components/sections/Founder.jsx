@@ -1,7 +1,11 @@
 import React from 'react';
+import { motion as Motion } from 'framer-motion';
 import { LOCALIZED_CONTENT } from '../../constants';
 import { useLanguage } from '../../context/LanguageContext';
 import { Globe, MessageSquare, ExternalLink } from 'lucide-react';
+import SplitHeading from '../ui/SplitHeading';
+
+const EASE_OUT_EXPO = [0.22, 1, 0.36, 1];
 
 const Founder = () => {
     const { language } = useLanguage();
@@ -10,7 +14,14 @@ const Founder = () => {
     return (
         <section id="founder" className="py-[var(--section-pad)] bg-surface-elevated/60 border-y border-line">
             <div className="max-w-7xl mx-auto px-6">
-                <div className="flex flex-col lg:flex-row items-center lg:items-start gap-6 lg:gap-8 bg-surface-card border border-line rounded-[12px] shadow-[var(--shadow-card)] p-6 md:p-8">
+                <Motion.div
+                    initial={{ opacity: 0, y: 28 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.15 }}
+                    transition={{ duration: 0.55, ease: EASE_OUT_EXPO }}
+                    whileHover={{ y: -3, transition: { duration: 0.2, ease: 'easeOut' } }}
+                    className="flex flex-col lg:flex-row items-center lg:items-start gap-6 lg:gap-8 bg-surface-card border border-line hover:border-[var(--border-highlight)] rounded-[12px] shadow-[var(--shadow-card)] p-6 md:p-8 transition-[border-color,box-shadow] duration-200"
+                >
                     {/* Avatar + Status Pill matching adi-muhamad.my.id */}
                     <div className="flex flex-col items-center flex-shrink-0">
                         <div className="relative w-40 h-40 md:w-52 md:h-52">
@@ -38,9 +49,12 @@ const Founder = () => {
                             {content.personaTag}
                         </div>
 
-                        <h2 className="text-2xl md:text-3xl font-bold text-ink-primary mb-1.5">
+                        <SplitHeading
+                            as="h2"
+                            className="text-2xl md:text-3xl font-bold text-ink-primary mb-1.5"
+                        >
                             {content.name}
-                        </h2>
+                        </SplitHeading>
 
                         <div className="space-y-0.5 mb-3.5">
                             <p className="text-sm md:text-base text-ubuntu-orange font-semibold">
@@ -82,7 +96,7 @@ const Founder = () => {
                             </a>
                         </div>
                     </div>
-                </div>
+                </Motion.div>
             </div>
         </section>
     );

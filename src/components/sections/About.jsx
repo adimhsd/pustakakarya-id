@@ -1,6 +1,10 @@
 import React from 'react';
+import { motion as Motion } from 'framer-motion';
 import { LOCALIZED_CONTENT } from '../../constants';
 import { useLanguage } from '../../context/LanguageContext';
+import SplitHeading from '../ui/SplitHeading';
+
+const EASE_OUT_EXPO = [0.22, 1, 0.36, 1];
 
 const About = () => {
     const { language } = useLanguage();
@@ -13,29 +17,53 @@ const About = () => {
                     <span className="inline-block font-mono text-xs uppercase tracking-wider text-ubuntu-orange mb-2">
                         {content.kicker}
                     </span>
-                    <h2 className="text-2xl md:text-3xl font-bold text-ink-primary mb-3">
+                    <SplitHeading
+                        as="h2"
+                        className="text-2xl md:text-3xl font-bold text-ink-primary mb-3"
+                    >
                         {content.title}
-                    </h2>
+                    </SplitHeading>
                     <p className="text-sm md:text-base text-ink-secondary leading-relaxed mb-4">
                         {content.description}
                     </p>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 md:gap-4">
-                        <div className="rounded-[12px] p-4 bg-surface-card border border-line shadow-[var(--shadow-card)]">
+                        <Motion.div
+                            initial={{ opacity: 0, y: 24 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true, amount: 0.2 }}
+                            transition={{ duration: 0.5, delay: 0, ease: EASE_OUT_EXPO }}
+                            whileHover={{ y: -4, transition: { duration: 0.2, ease: 'easeOut' } }}
+                            className="rounded-[12px] p-4 bg-surface-card border border-line hover:border-[var(--border-highlight)] shadow-[var(--shadow-card)] transition-colors"
+                        >
                             <div className="font-bold text-ubuntu-orange text-lg mb-1">{content.visionTitle}</div>
                             <p className="text-sm text-ink-muted leading-relaxed">
                                 {content.vision}
                             </p>
-                        </div>
-                        <div className="rounded-[12px] p-4 bg-surface-card border border-line shadow-[var(--shadow-card)]">
+                        </Motion.div>
+                        <Motion.div
+                            initial={{ opacity: 0, y: 24 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true, amount: 0.2 }}
+                            transition={{ duration: 0.5, delay: 0.12, ease: EASE_OUT_EXPO }}
+                            whileHover={{ y: -4, transition: { duration: 0.2, ease: 'easeOut' } }}
+                            className="rounded-[12px] p-4 bg-surface-card border border-line hover:border-[var(--border-highlight)] shadow-[var(--shadow-card)] transition-colors"
+                        >
                             <div className="font-bold text-semantic-aubergineText text-lg mb-1">{content.missionTitle}</div>
                             <p className="text-sm text-ink-muted leading-relaxed">
                                 {content.mission}
                             </p>
-                        </div>
+                        </Motion.div>
                     </div>
                 </div>
 
-                <div className="group relative overflow-hidden rounded-[12px] border border-line hover:border-[var(--border-highlight)] bg-surface-card shadow-[var(--shadow-card)] transition duration-300">
+                <Motion.div
+                    initial={{ opacity: 0, y: 28, scale: 0.98 }}
+                    whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                    viewport={{ once: true, amount: 0.2 }}
+                    transition={{ duration: 0.6, delay: 0.1, ease: EASE_OUT_EXPO }}
+                    whileHover={{ y: -4, transition: { duration: 0.2, ease: 'easeOut' } }}
+                    className="group relative overflow-hidden rounded-[12px] border border-line hover:border-[var(--border-highlight)] bg-surface-card shadow-[var(--shadow-card)] transition-[border-color,box-shadow] duration-300"
+                >
                     <div className="aspect-[16/10] w-full overflow-hidden bg-surface-elevated">
                         <img
                             src={content.imageUrl}
@@ -52,7 +80,7 @@ const About = () => {
                             {content.imageCaption}
                         </p>
                     </div>
-                </div>
+                </Motion.div>
             </div>
         </section>
     );
